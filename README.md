@@ -7,7 +7,7 @@ Interactive 2D visualization showing how local clocks at Nunavut sites drift or 
 This simulator models precise timing synchronization challenges across Nunavut's mixed GEO satellite, LEO satellite, microwave, and potential future fiber infrastructure. It demonstrates timing accuracy for:
 
 - Marine monitoring and environmental sensors
-- Community infrastructure (power plants, airports)
+- Community infrastructure (harbours, airports)
 - Long-range sensing and surveillance stations
 - Dual-use infrastructure requiring high timing precision
 
@@ -263,7 +263,7 @@ Defines the 7 Nunavut sites with their equipment and connectivity:
 - **Cambridge Bay**: Northwest community with GNSS+OCXO
 - **Coastal Buoy**: Marine monitoring with TCXO, LEO-only
 - **Radar Station**: Infrastructure with OCXO, multi-link
-- **Power Plant**: Utility with basic crystal oscillator
+- **Harbour**: Marine infrastructure with crystal oscillator
 - **Airport**: Transport infrastructure with OCXO
 
 Each site has:
