@@ -1,0 +1,123 @@
+{
+  "sites": [
+    {
+      "name": "Iqaluit",
+      "type": "hub",
+      "description": "Main community hub with GNSS-disciplined oscillator and multiple link types",
+      "position": [500, 300],
+      "oscillator_type": "gnss_disciplined",
+      "initial_temperature": -25.0,
+      "is_grandmaster": true
+    },
+    {
+      "name": "Rankin Inlet",
+      "type": "community",
+      "description": "Community site with GNSS and OCXO backup",
+      "position": [200, 400],
+      "oscillator_type": "gnss_disciplined",
+      "initial_temperature": -30.0,
+      "is_grandmaster": true
+    },
+    {
+      "name": "Cambridge Bay",
+      "type": "community",
+      "description": "Northwest passage community with GNSS and OCXO",
+      "position": [150, 600],
+      "oscillator_type": "gnss_disciplined",
+      "initial_temperature": -35.0,
+      "is_grandmaster": true
+    },
+    {
+      "name": "Coastal Buoy",
+      "type": "marine",
+      "description": "Marine monitoring buoy with TCXO, LEO satellite only",
+      "position": [600, 200],
+      "oscillator_type": "tcxo",
+      "initial_temperature": -15.0,
+      "is_grandmaster": false
+    },
+    {
+      "name": "Radar Station",
+      "type": "infrastructure",
+      "description": "Long-range sensing station with OCXO and multiple links",
+      "position": [400, 550],
+      "oscillator_type": "ocxo",
+      "initial_temperature": -28.0,
+      "is_grandmaster": false
+    },
+    {
+      "name": "Harbour",
+      "type": "utility",
+      "description": "Community power generation facility with basic crystal oscillator",
+      "position": [480, 280],
+      "oscillator_type": "crystal",
+      "initial_temperature": -22.0,
+      "is_grandmaster": false
+    },
+    {
+      "name": "Airport",
+      "type": "transport",
+      "description": "Airport facility with OCXO for navigation timing",
+      "position": [520, 320],
+      "oscillator_type": "ocxo",
+      "initial_temperature": -24.0,
+      "is_grandmaster": false
+    }
+  ],
+  "links": [
+    {
+      "source": "Iqaluit",
+      "destination": "Rankin Inlet",
+      "link_type": "geo_satellite",
+      "description": "GEO satellite backhaul between communities"
+    },
+    {
+      "source": "Iqaluit",
+      "destination": "Cambridge Bay",
+      "link_type": "leo_satellite",
+      "description": "LEO satellite link to northwest"
+    },
+    {
+      "source": "Iqaluit",
+      "destination": "Coastal Buoy",
+      "link_type": "leo_satellite",
+      "description": "LEO link to marine monitoring"
+    },
+    {
+      "source": "Iqaluit",
+      "destination": "Radar Station",
+      "link_type": "microwave",
+      "description": "Terrestrial microwave link"
+    },
+    {
+      "source": "Iqaluit",
+      "destination": "Harbour",
+      "link_type": "microwave",
+      "description": "Local microwave link to utility"
+    },
+    {
+      "source": "Iqaluit",
+      "destination": "Airport",
+      "link_type": "fiber",
+      "description": "Future fiber connection (can be toggled)"
+    },
+    {
+      "source": "Rankin Inlet",
+      "destination": "Cambridge Bay",
+      "link_type": "geo_satellite",
+      "description": "Inter-community GEO link"
+    },
+    {
+      "source": "Rankin Inlet",
+      "destination": "Radar Station",
+      "link_type": "leo_satellite",
+      "description": "LEO satellite link"
+    },
+    {
+      "source": "Harbour",
+      "destination": "Airport",
+      "link_type": "microwave",
+      "description": "Local infrastructure link"
+    }
+  ]
+}

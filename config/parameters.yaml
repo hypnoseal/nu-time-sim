@@ -1,0 +1,197 @@
+# Simulation parameters for Nunavut Timing Synchronization Simulator
+
+simulation:
+  # Time parameters
+  duration_hours: 48 # Total simulation duration
+  time_step_seconds: 10 # Simulation time step
+  time_multiplier: 1.0 # Speed multiplier (1x, 10x, 100x, 1000x)
+
+  # Initial conditions
+  initial_time_offset_us: 0.0 # Starting time offset for all clocks
+
+  # Education mode: Makes timing failures more visible for demonstrations
+  education_mode: false # Set to true for more dramatic drift and events
+
+  # War mode: Extreme stress testing with very frequent failures
+  war_mode: false # Set to true for maximum chaos and failures
+
+  oscillator_quality_variation: true # Vary oscillator quality between sites
+
+# Timing strategies
+strategies:
+  - name: "gnss_only"
+    description: "Each site independently locked to GNSS"
+
+  - name: "gnss_ptp"
+    description: "GNSS grandmasters per community, PTP for local infrastructure"
+
+  - name: "ntp_satellite"
+    description: "NTP synchronization over satellite links"
+
+  - name: "hybrid"
+    description: "GNSS local with satellite/fiber for sanity checks"
+
+# Link profiles (which links are emphasized)
+link_profiles:
+  - name: "current_geo"
+    description: "Current state: mostly GEO satellite"
+    fiber_enabled: false
+
+  - name: "mixed_leo"
+    description: "Mixed GEO and LEO deployment"
+    fiber_enabled: false
+
+  - name: "future_fiber"
+    description: "Future state with fiber connectivity"
+    fiber_enabled: true
+
+# Environmental parameters
+environment:
+  # Temperature range in Celsius (realistic Nunavut bounds)
+  # Nunavut winter: typically -20°C to -40°C
+  # Extreme cold: -45°C to -55°C (coldest recorded: around -50°C)
+  # Summer: +5°C to +25°C (warmest: around +30°C)
+  temp_min: -55.0 # Absolute minimum (extreme Arctic cold snap)
+  temp_max: 30.0 # Absolute maximum (warmest summer day)
+  temp_variation_rate: 1.0 # degrees per hour
+
+  # GNSS availability
+  gnss_base_availability: 0.95 # 95% baseline
+  gnss_outage_mean_duration_minutes: 15
+
+# Event scenarios
+events:
+  # GNSS outages
+  gnss_outages:
+    enabled: true
+    probability_per_hour: 0.1 # Production: 10% per hour (~5 outages per 48h per site)
+    probability_per_hour_education: 0.2 # Education: 20% per hour (~10 outages per 48h per site)
+    probability_per_hour_war: 0.75 # War: 75% per hour
+    mean_duration_minutes: 15 # Production: 15 minutes
+    mean_duration_minutes_education: 30 # Education: 30 minutes (visible impact)
+    mean_duration_minutes_war: 20 # War: 20 minutes (frequent but shorter)
+
+  # Link failures
+  link_failures:
+    enabled: true
+    probability_per_hour: 0.05 # Production: 5% per hour (~2 failures per 48h per link)
+    probability_per_hour_education: 0.15 # Education: 15% per hour (~7 failures per 48h per link)
+    probability_per_hour_war: 0.25 # War: 25% per hour (~12 failures per 48h per link)
+    mean_duration_minutes: 30 # Production: 30 minutes
+    mean_duration_minutes_education: 45 # Education: 45 minutes (visible impact)
+    mean_duration_minutes_war: 30 # War: 30 minutes (frequent but manageable)
+
+  # Temperature variations
+  temperature_variations:
+    enabled: true
+    cold_snap_probability: 0.05 # Production: 5% chance per hour (~2 snaps per 48h per site)
+    cold_snap_probability_education: 0.15 # Education: 15% chance per hour (~7 snaps per 48h per site)
+    cold_snap_probability_war: 0.20 # War: 20% chance per hour (~10 snaps per 48h per site)
+    warm_spell_probability: 0.02 # Production: 2% chance per hour (~1 spell per 48h per site)
+    warm_spell_probability_education: 0.08 # Education: 8% chance per hour (~4 spells per 48h per site)
+    warm_spell_probability_war: 0.10 # War: 10% chance per hour (~5 spells per 48h per site)
+
+  # Weather degradation (affects satellite links)
+  weather_degradation:
+    enabled: true
+    storm_probability_per_hour: 0.03 # Production: 3% per hour (~1 storm per 48h)
+    storm_probability_per_hour_education: 0.08 # Education: 8% per hour (~4 storms per 48h)
+    storm_probability_per_hour_war: 0.10 # War: 10% per hour (~5 storms per 48h)
+    storm_duration_hours: 4 # Production: 4 hours
+    storm_duration_hours_education: 8 # Education: 8 hours (extended impact)
+    storm_duration_hours_war: 6 # War: 6 hours (frequent but manageable)
+
+  # Disaster scenarios (power outages, equipment failures, etc.)
+  disasters:
+    enabled: true
+
+    # Global multipliers (fallback if specific probabilities not defined)
+    probability_multiplier: 1.0 # Production: 1x baseline
+    probability_multiplier_education: 3.0 # Education: 3x baseline
+    probability_multiplier_war: 8.0 # War: 8x baseline
+
+    # Power Outage (affects power, GNSS, links, equipment)
+    power_outage_probability_per_day: 0.1 # Production: 10% per day (~0.2 events per 48h)
+    power_outage_probability_per_day_education: 0.25 # Education: 25% per day (~0.5 events per 48h)
+    power_outage_probability_per_day_war: 0.4 # War: 40% per day
+    power_outage_duration_hours: 6.0 # Production: 6 hours
+    power_outage_duration_hours_education: 8.0 # Education: 8 hours (longer for visibility)
+    power_outage_duration_hours_war: 4.0 # War: 4 hours (shorter but more frequent)
+
+    # Generator Failure (backup power fails, extended outage)
+    generator_failure_probability_per_day: 0.05 # Production: 5% per day (~0.1 events per 48h)
+    generator_failure_probability_per_day_education: 0.15 # Education: 15% per day (~0.3 events per 48h)
+    generator_failure_probability_per_day_war: 0.25 # War: 25% per day
+    generator_failure_duration_hours: 24.0 # Production: 24 hours (long repair time)
+    generator_failure_duration_hours_education: 30.0 # Education: 30 hours (extended impact)
+    generator_failure_duration_hours_war: 18.0 # War: 18 hours (crisis repairs faster)
+
+    # Primary Site Down (grandmaster timing site fails)
+    primary_site_down_probability_per_day: 0.05 # Production: 5% per day (~0.1 events per 48h)
+    primary_site_down_probability_per_day_education: 0.15 # Education: 15% per day (~0.3 events per 48h)
+    primary_site_down_probability_per_day_war: 0.35 # War: 35% per day (~0.8 events per 48h)
+    primary_site_down_duration_hours: 12.0 # Production: 12 hours
+    primary_site_down_duration_hours_education: 16.0 # Education: 16 hours (extended)
+    primary_site_down_duration_hours_war: 8.0 # War: 8 hours (priority repairs)
+
+    # Equipment Failure (oscillator/clock malfunction)
+    equipment_failure_probability_per_day: 0.02 # Production: 2% per day (~0.04 events per 48h)
+    equipment_failure_probability_per_day_education: 0.08 # Education: 8% per day (~0.16 events per 48h)
+    equipment_failure_probability_per_day_war: 0.35 # War: 35% per day (~0.7 events per 48h)
+    equipment_failure_duration_hours: 48.0 # Production: 48 hours (equipment replacement)
+    equipment_failure_duration_hours_education: 60.0 # Education: 60 hours (extended visibility)
+    equipment_failure_duration_hours_war: 24.0 # War: 24 hours (expedited repairs)
+
+    # GPS Jamming (deliberate GNSS interference affecting multiple sites)
+    gps_jamming_probability_per_day: 0.02 # Production: 2% per day (~0.04 events per 48h)
+    gps_jamming_probability_per_day_education: 0.3 # Education: 30% per day (~0.6 events per 48h)
+    gps_jamming_probability_per_day_war: 1.5 # War: 150% per day (~3 events per 48h)
+    gps_jamming_duration_hours: 2.0 # Production: 2 hours
+    gps_jamming_duration_hours_education: 4.0 # Education: 4 hours (extended visibility)
+    gps_jamming_duration_hours_war: 1.0 # War: 1 hour (frequent but shorter)
+    gps_jamming_sites_affected: 3 # Number of sites affected per jamming event
+
+    # Communications Jamming (deliberate link interference affecting multiple links)
+    comms_jamming_probability_per_day: 0.02 # Production: 2% per day (~0.04 events per 48h)
+    comms_jamming_probability_per_day_education: 0.3 # Education: 30% per day (~0.6 events per 48h)
+    comms_jamming_probability_per_day_war: 1.2 # War: 120% per day (~2.4 events per 48h)
+    comms_jamming_duration_hours: 1.5 # Production: 1.5 hours
+    comms_jamming_duration_hours_education: 3.0 # Education: 3 hours (extended visibility)
+    comms_jamming_duration_hours_war: 0.75 # War: 45 minutes (frequent but shorter)
+    comms_jamming_links_affected: 2 # Number of links affected per jamming event
+
+    # Additional disasters (using multiplier, not overridden)
+    # Solar Storm: 0.05/day × 8 = 0.4/day (war mode)
+    # Ionospheric Scintillation: 0.2/day × 8 = 1.6/day (war mode)
+    # Satellite Outage: 0.1/day × 8 = 0.8/day (war mode)
+    # Blizzard: 0.15/day × 8 = 1.2/day (war mode)
+    # Extreme Cold: 0.1/day × 8 = 0.8/day (war mode)
+
+# Visualization settings
+visualization:
+  # Color coding for time error (milliseconds)
+  good_threshold_ms: 1.0 # Green: <1ms
+  moderate_threshold_ms: 5.0 # Yellow: 1-5ms
+  # Red: >5ms
+
+  # Map dimensions
+  map_width: 800
+  map_height: 800
+
+  # Update rate
+  update_interval_ms: 100 # Dashboard update rate
+
+# Metrics to track
+metrics:
+  - name: "time_error"
+    unit: "microseconds"
+
+  - name: "gnss_lock_percentage"
+    unit: "percent"
+
+  - name: "link_availability"
+    unit: "percent"
+
+  - name: "sites_in_spec"
+    unit: "count"
+    threshold_ms: 1.0
