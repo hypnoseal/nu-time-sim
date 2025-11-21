@@ -4,7 +4,7 @@ Interactive 2D visualization showing how local clocks at Nunavut sites drift or 
 
 ## Overview
 
-This simulator models precise timing synchronization challenges across Nunavut's mixed GEO satellite, LEO satellite, microwave, and potential future fiber infrastructure. It demonstrates timing accuracy for:
+This simulator models precise timing synchronization challenges across Nunavut's mixed GEO satellite, LEO satellite, microwave, and potential future fibre infrastructure. It demonstrates timing accuracy for:
 
 - Marine monitoring and environmental sensors
 - Community infrastructure (harbours, airports)
@@ -14,7 +14,7 @@ This simulator models precise timing synchronization challenges across Nunavut's
 ## Features
 
 - **7 Nunavut Sites**: Communities, marine buoys, infrastructure nodes with different oscillator types
-- **4 Link Types**: GEO satellite, LEO satellite, microwave, and future fiber
+- **4 Link Types**: GEO satellite, LEO satellite, microwave, and future fibre
 - **4 Timing Strategies**: GNSS-only, GNSS+PTP, NTP over satellite, and hybrid approaches
 - **Realistic Models**: Oscillator drift, holdover, link latency/jitter, asymmetry
 - **Interactive Dashboard**: Web-based interface with playback controls
@@ -360,7 +360,7 @@ Temperature effects: -55°C to +30°C range (realistic Nunavut conditions)
 | GEO Satellite | 550ms | 20ms | ±50ms | High latency, significant asymmetry |
 | LEO Satellite | 35ms | 10ms | ±10ms | Lower latency, moderate asymmetry |
 | Microwave | 7ms | 1ms | ~0ms | Low latency, minimal asymmetry |
-| Fiber (future) | 10ms | <1ms | ~0ms | Symmetric, very low jitter |
+| Fibre (future) | 10ms | <1ms | ~0ms | Symmetric, very low jitter |
 
 ### Timing Strategies
 
